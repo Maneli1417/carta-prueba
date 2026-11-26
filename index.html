@@ -135,7 +135,47 @@ function enviarWA() {
   window.location.href = waBase + WA + '?text=' + encodeURIComponent(msg);
 }
 
+// Modal y botón flotante de Llamada al Camarero con Zonas y Mesas
+var zonas = ['Salón Interior', 'Terraza', 'Barra', 'Veladores'];
+var totalMesas = 15;
+
+var camModal = document.createElement('div');
+camModal.className = 'modal-bg';
+camModal.id = 'cam-modal';
+var optsZonas = zonas.map(function(z) { return '<option value="' + z + '">' + z + '</option>'; }).join('');
+var optsMesas = '';
+for (var m = 1; m <= totalMesas; m++) { optsMesas += '<option value="Mesa ' + m + '">Mesa ' + m + '</option>'; }
+
+camModal.innerHTML = '<div class="modal">' +
+  '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">' +
+  '<h3 style="margin:0">🔔 Llamar al Camarero</h3>' +
+  '<button type="button" onclick="document.getElementById(\'cam-modal\').classList.remove(\'open\')" style="border:none;background:none;font-size:1.4rem;cursor:pointer">✕</button></div>' +
+  '<label>Zona del local:</label><select id="cam-zona">' + optsZonas + '</select>' +
+  '<label>Número de mesa:</label><select id="cam-mesa">' + optsMesas + '</select>' +
+  '<label>¿Qué necesitas?</label><select id="cam-motivo">' +
+  '<option value="🙋‍♂️ Llamar al camarero">🙋‍♂️ Llamar al camarero</option>' +
+  '<option value="🧾 Pedir la cuenta (Efectivo)">🧾 Pedir la cuenta (Efectivo)</option>' +
+  '<option value="💳 Pedir la cuenta (Tarjeta / Datáfono)">💳 Pedir la cuenta (Tarjeta / Datáfono)</option>' +
+  '<option value="🧊 Hielo / Servilletas / Cubiertos">🧊 Hielo / Servilletas / Cubiertos</option></select>' +
+  '<button type="button" class="btn-wa" onclick="enviarCamarero()">📲 Enviar aviso por WhatsApp</button></div>';
+document.body.appendChild(camModal);
+
+var btnCam = document.createElement('button');
+btnCam.innerHTML = '🔔 Camarero';
+btnCam.style.cssText = 'position:fixed;bottom:68px;right:15px;background:#b45309;color:#fff;border:none;padding:10px 15px;border-radius:25px;font-weight:bold;box-shadow:0 3px 8px rgba(0,0,0,0.25);z-index:30;cursor:pointer;font-size:0.9rem';
+btnCam.onclick = function() { document.getElementById('cam-modal').classList.add('open'); };
+document.body.appendChild(btnCam);
+
+function enviarCamarero() {
+  var z = document.getElementById('cam-zona').value;
+  var m = document.getElementById('cam-mesa').value;
+  var mot = document.getElementById('cam-motivo').value;
+  var texto = '🔔 *AVISO DE MESA (PRUEBA)*\n📍 *Zona:* ' + z + '\n🪑 *Ubicación:* ' + m + '\n👉 *Motivo:* ' + mot;
+  window.location.href = waBase + WA + '?text=' + encodeURIComponent(texto);
+}
+
 render();
 </script>
 </body>
 </html>
+
